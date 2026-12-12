@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alıcı Yapı Market | İnşaat Malzemeleri</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<!-- YAZI TİPİ: yukarıdaki link ile aşağıdaki :root içindeki --fh (başlık) / --fb (metin) satırlarını birlikte değiştirin -->
+<style>
+:root{--fh:Inter,system-ui,sans-serif;--fb:Inter,system-ui,sans-serif;--hw:700;--bg:#1c1c1c;--surface:#272727;--text:#f4efe2;--muted:#b4ab94;--gold:#d9b25c;--gold-ink:#1b1408;--line:#3a3a3a;--hd:#141414;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f2e8;--surface:#fff;--text:#1d1a12;--muted:#665d49;--gold:#a67c1a;--line:#e1d7bd;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6f2e8;--surface:#fff;--text:#1d1a12;--muted:#665d49;--gold:#a67c1a;--line:#e1d7bd;color-scheme:light}
+*,*:before,*:after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.6;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:30}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--hw);margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hd);color:#f4efe2;border-bottom:1px solid #2e2a1d}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;max-width:1080px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#d9b25c;font-family:var(--fh);line-height:1.1}
+.brand img{width:44px;height:44px;border-radius:6px;object-fit:cover;object-position:center 40%}
+.brand small{display:block;font-size:.72rem;letter-spacing:.08em;color:#b99a52}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:100%}
+nav button{font:inherit;font-size:.9rem;font-weight:600;color:#f4efe2;background:none;border:1px solid transparent;border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+nav button:hover{border-color:#5a4c25}
+nav button[aria-current="page"]{background:#d9b25c;color:#1b1408}
+main section[hidden]{display:none}
+.pad{padding:28px 0 56px}
+.hero{border-radius:16px;overflow:hidden;background:#101010;aspect-ratio:16/8;position:relative}
+.hero svg,.hero img{width:100%;height:100%;display:block;object-fit:cover}
+.hl{padding:22px 0 8px}
+.hl h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin-bottom:8px}
+.hl p{color:var(--muted);margin:0 0 18px;max-width:600px}
+.btn{display:inline-block;font:inherit;font-weight:700;font-size:.95rem;padding:12px 22px;border-radius:10px;text-decoration:none;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:var(--gold-ink);margin:0 8px 8px 0}
+.btn.alt{background:none;color:var(--text);border-color:var(--line)}
+.btn.alt:hover{border-color:var(--gold)}
+h2.sec{text-align:center;font-size:1.6rem;margin:34px 0 18px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat{background:none;border:0;color:inherit;font:inherit;text-align:center;cursor:pointer;padding:0}
+.cat .ph{aspect-ratio:4/3;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:3.6rem;border:1px solid var(--line);transition:transform .15s}
+.cat:hover .ph{transform:translateY(-3px);border-color:var(--gold)}
+.cat span{display:block;margin-top:8px;font-weight:700}
+.visit{margin-top:36px;border-top:1px solid var(--line);padding-top:26px;text-align:center}
+.visit h3{font-size:1.4rem;margin-bottom:4px}
+.visit p{color:var(--muted);margin:0 0 16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 24px}
+.filters button{font:inherit;font-size:.9rem;padding:8px 16px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:100px;display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:.78rem;color:var(--gold);font-weight:700}
+.card h3{font-size:1.1rem;line-height:1.3}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:.88rem}
+.price{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.price strong{font-family:var(--fh);font-size:1.3rem;color:var(--gold)}
+.price span{font-size:.8rem;color:var(--muted)}
+.note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:20px}
+.pt{text-align:center;margin:8px 0 22px}.pt h2{font-size:2rem}.pt p{color:var(--muted);margin:6px 0 0}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:start}
+.about p{margin:0 0 14px}
+.facts{border-left:2px solid var(--gold);padding-left:18px;display:grid;gap:14px}
+.facts b{font-family:var(--fh);font-size:1.1rem;display:block}
+.facts span{color:var(--muted);font-size:.9rem}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.ci{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ci h3{color:var(--gold);font-size:1.1rem;margin-bottom:4px}.ci p{margin:0;color:var(--muted)}
+.acts{margin-top:22px;text-align:center}
+footer{background:var(--hd);color:#a79c7e;text-align:center;font-size:.85rem;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+@media(max-width:700px){.cats{gap:10px;grid-template-columns:repeat(2,1fr)}.cat .ph{font-size:2.4rem}.about{grid-template-columns:1fr}.hero{aspect-ratio:4/3}}
+nav button{border:0;border-radius:0;border-bottom:2px solid transparent;padding:6px 10px;font-weight:600}
+nav button:hover{border-color:#5a4c25}
+nav button[aria-current="page"]{background:none;color:#d9b25c;border-bottom-color:#d9b25c}
+.brand span{font-weight:700;font-size:1.25rem;letter-spacing:.04em}
+.brand small{font-size:.75rem;font-weight:600}
+.hero{border-radius:18px}
+.badge{position:absolute;left:14px;bottom:14px;background:rgba(30,30,30,.85);color:#f4efe2;border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
+.cat .ph{border:0;border-radius:16px}
+.visit h3{font-size:1.35rem}
+.vrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.vrow a{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-weight:600}
+.vrow a:hover{color:var(--gold)}
+.vrow svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.thumb.has{height:auto;aspect-ratio:4/3}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.brands{display:flex;flex-wrap:wrap;gap:22px 18px;justify-content:center}.brand-i{width:110px;text-align:center}.brand-c{width:96px;height:96px;margin:0 auto 8px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px;color:#1b1708;font-weight:700;font-size:.82rem;line-height:1.2}.brand-c img{width:100%;height:100%;object-fit:contain}.brand-i span{font-size:.82rem;color:var(--muted)}
+.filters.sub{margin-top:-8px}.filters.sub button{font-size:.82rem;padding:6px 12px}.filters.sub:empty{display:none}
+/* Giriş: küçültülmüş fotoğraf ve ortalanmış yazılar */
+.hero{max-width:930px;margin:0 auto}
+.hl{text-align:center;max-width:930px;margin:0 auto}
+.hl p{margin-left:auto;margin-right:auto}
+.hl .btn{margin:0 4px 8px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#ana-sayfa"><img src="images/logo.jpg" alt=""><span>ALICI<small>YAPI MARKET</small></span></a>
+<nav id="nav" aria-label="Ana menü">
+<button data-go="ana-sayfa">Ana Sayfa</button><button data-go="urunler">Ürünler</button><button data-go="hakkimizda">Hakkımızda</button><button data-go="iletisim">İletişim</button>
+</nav></div></header>
+
+<main class="wrap">
+<section data-view="ana-sayfa" class="pad">
+<div class="hero" id="hero">
+<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mağaza reyon illüstrasyonu">
+<defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8a82"/><stop offset="1" stop-color="#d6d2c6"/></linearGradient>
+<linearGradient id="wl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#3b3b3b"/></linearGradient></defs>
+<rect width="800" height="400" fill="#161616"/>
+<polygon points="300,230 500,230 800,400 0,400" fill="url(#fl)"/>
+<rect x="300" y="110" width="200" height="120" fill="#242424"/>
+<polygon points="0,0 300,110 300,230 0,400" fill="url(#wl)"/>
+<polygon points="800,0 500,110 500,230 800,400" fill="url(#wl)"/>
+<g fill="#d9b25c"><polygon points="20,70 280,135 280,150 20,90"/><polygon points="780,70 520,135 520,150 780,90"/></g>
+<g stroke="#5c5c5c" stroke-width="3"><polyline points="10,170 295,190"/><polyline points="10,250 295,222"/><polyline points="10,320 295,250"/><polyline points="790,170 505,190"/><polyline points="790,250 505,222"/><polyline points="790,320 505,250"/></g>
+<g><rect x="30" y="140" width="40" height="30" fill="#e0a526"/><rect x="80" y="146" width="40" height="24" fill="#2f6fb5"/><rect x="130" y="152" width="40" height="18" fill="#c8402f"/><rect x="180" y="158" width="40" height="14" fill="#e0a526"/>
+<rect x="30" y="215" width="50" height="35" fill="#2f6fb5"/><rect x="90" y="218" width="50" height="32" fill="#e0a526"/><rect x="150" y="224" width="50" height="26" fill="#c8402f"/>
+<rect x="760" y="140" width="-40" height="30" fill="#e0a526"/><rect x="680" y="146" width="40" height="24" fill="#c8402f"/><rect x="630" y="152" width="40" height="18" fill="#2f6fb5"/>
+<rect x="720" y="215" width="50" height="35" fill="#e0a526"/><rect x="660" y="218" width="50" height="32" fill="#2f6fb5"/><rect x="600" y="224" width="50" height="26" fill="#c8402f"/></g>
+<rect x="250" y="30" width="300" height="62" rx="4" fill="#0e0e0e" stroke="#d9b25c" stroke-width="2"/>
+<text x="400" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#d9b25c">ALICI YAPI MARKET</text>
+<text x="400" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#f4efe2">İnşaat Malzemeleri</text>
+<text x="105" y="125" font-family="Georgia,serif" font-size="14" fill="#161616" transform="rotate(14 105 125)">EL ALETLERİ</text>
+<text x="690" y="132" text-anchor="end" font-family="Georgia,serif" font-size="14" fill="#161616" transform="rotate(-14 690 132)">ELEKTRİK</text>
+</svg><span class="badge">Alıcı Yapı Market</span></div>
+<div class="hl"><h1>Yapıya Dair Her Şey, Tek Adreste.</h1>
+<p>Eviniz, iş yeriniz ve projeleriniz için yapı malzemeleri ve ihtiyaçlarınıza uygun çözümler.</p>
+<button class="btn" data-go="urunler">Ürünlerimizi Keşfedin</button><button class="btn alt" data-go="iletisim">İletişime Geç</button></div>
+<h2 class="sec">Ürün Kategorilerimiz</h2>
+<div class="cats" id="cats"></div>
+<h2 class="sec">İş Ortaklarımız</h2>
+<div class="brands" id="brands"></div>
+<div class="visit"><h3>Geniş Ürün Yelpazemizle Mağazamıza Bekleriz!</h3><p id="v-adres"></p>
+<div class="vrow"><a id="b-yol" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Yol Tarifi Al</a></div></div>
+</section>
+
+<section data-view="urunler" class="pad" hidden>
+<div class="pt"><h2>Ürünlerimiz</h2><p>Kategoriyi seçin, ürünlerin içeriklerini görün.</p></div>
+<div class="filters" id="filters" role="group" aria-label="Kategoriler"></div>
+<div class="filters sub" id="subfilters" role="group" aria-label="Alt kategoriler"></div>
+<div class="grid" id="grid"></div>
+<p class="note">Satış mağazamızda yapılmaktadır. Ürün bilgisi için bizi arayabilir veya mağazamıza uğrayabilirsiniz.</p>
+</section>
+
+<section data-view="hakkimizda" class="pad" hidden>
+<div class="pt"><h2>Hakkımızda</h2></div>
+<div class="about"><div>
+<p>Alıcı Yapı Market, Yunus Alıcı ve Akif Alıcı tarafından işletilen bir inşaat malzemeleri mağazasıdır. Kaba inşaattan ince işçiliğe kadar projenizin ihtiyaç duyduğu malzemeyi tek yerden sunarız.</p>
+<p>Kaliteli markalarla çalışır, ürünlerin içeriğini ve kullanım alanını müşterilerimize açıkça anlatırız. Ev tadilatı yapan da büyük şantiye yürüten de aynı ilgiyi görür.</p>
+<p>Ürün seçiminde yardım almak veya toplu sipariş için fiyat teklifi istemek için mağazamıza uğrayabilir ya da bizi arayabilirsiniz.</p></div>
+<div class="facts"><div><b>Geniş ürün yelpazesi</b><span>Çimentodan boyaya, hırdavattan tesisata geniş ürün yelpazesi mevcuttur.</span></div><div><b>Net ürün bilgisi</b><span>İçerik ve kullanım alanı açıkça anlatılır.</span></div><div><b>Uzman tavsiye</b><span>Doğru malzemeyi birlikte seçeriz.</span></div></div></div>
+</section>
+
+<section data-view="iletisim" class="pad" hidden>
+<div class="pt"><h2>İletişim</h2></div>
+<div class="contact">
+<div class="ci"><h3>Adres</h3><p id="c-adres"></p></div><div class="ci"><h3>Telefon</h3><p id="c-tel"></p></div>
+<div class="ci"><h3>Maıl Adresi</h3><p id="c-mail"></p></div><div class="ci"><h3>Çalışma saatleri</h3><p id="c-saat"></p></div></div>
+<div class="acts"><a class="btn" id="b-yol2" href="#" target="_blank" rel="noopener">Yol Tarifi Al</a></div>
+</section>
+</main>
+<footer>© 2026 Alıcı Yapı Market · Yunus Alıcı – Akif Alıcı · İnşaat Malzemeleri</footer>
+
+<script>
+// ===== BURAYI DÜZENLEYİN: adres, telefon, WhatsApp, e-posta, saat =====
+// (WhatsApp numarası: ülke kodu ile, boşluksuz)
+var BILGI={adres:" Yıldırım Beyazıt Mahallesi Mehmetçik Caddesi No:45 Tokat/Erbaa",tel:"0 (532) 244 91 16 / 0 (536) 232 61 92",mail:"@akifalici@hotmail.com",saat:"Haftanın Her Günü: 07:00 – 19:00"};
+var HERO_FOTO="images/giris.jpeg"; // Mağaza fotoğrafı yolu (boşsa çizim görünür)
+// Kategori sonundaki yol, kutudaki fotoğraftır. Boş ("") bırakırsanız simge görünür.
+var KATS = [
+  ["Boya ve Badana", "🎨", "linear-gradient(135deg,#2b4a8f,#5a7fd1)", "images/kategoriler/boya-badana.jpg"],
+  ["Hırdavat", "🔧", "linear-gradient(135deg,#5c5852,#7d7870)", "images/kategoriler/hirdavat.jpg"],
+  ["Tesisat", "🚿", "linear-gradient(135deg,#2d6a87,#569ec2)", "images/kategoriler/tesisat.jpg"],
+  ["Banyo ve Musluk", "🛁", "linear-gradient(135deg,#26737a,#4da6ad)", "images/kategoriler/banyo-musluk.jpg"],
+  ["Elektrikli Aletler", "🔋", "linear-gradient(135deg,#9e7b1b,#cfa636)", "images/kategoriler/elektrik.jpg"],
+  ["El Aletleri", "🔨", "linear-gradient(135deg,#332e26,#595145)", "images/kategoriler/el-aletleri.jpg"],
+  ["Yapı Malzemeleri", "🧱", "linear-gradient(135deg,#6e6e6e,#999999)", "images/kategoriler/yapi-malzemeleri.jpg"]
+];
+var U=[
+// YENİ ÜRÜN EKLEMEK İÇİN: aşağıdaki satırı kopyalayıp yapıştırın, başındaki // işaretlerini silin, bilgileri değiştirin.
+// Fotoğrafı images/urunler/ klasörüne atıp adını sondaki tırnağa yazın. Fotoğraf yoksa "" bırakın.
+// ["Yapı Malzemeleri","Ürün adı",["Özellik 1","Özellik 2","Özellik 3"],"images/urunler/yeni-urun.jpg"],
+["Yapı Malzemeleri","Portland Çimento 50 kg",["CEM II 32,5 R","Genel inşaat kullanımı","Torba: 50 kg"],"images/urunler/portland-cimento.jpg"],
+["Yapı Malzemeleri","Hazır Sıva Harcı 25 kg",["İç ve dış cephe","Çimento + kum karışımı","Torba: 25 kg"],"images/urunler/hazir-siva-harci.jpg"],
+["Yapı Malzemeleri","Seramik Yapıştırıcı 25 kg",["Çimento bazlı","Yer ve duvar seramiği","Torba: 25 kg"],"images/urunler/seramik-yapistirici.jpg"],
+["Yapı Malzemeleri","Alçı 25 kg",["İç mekân sıva ve tavan işleri","Hızlı priz alır, kolay uygulanır","Torba: 25 kg"],"images/urunler/alci.jpeg"],
+["Yapı Malzemeleri","Saten Alçı 20 kg",["İnce taneli, pürüzsüz yüzey","Boya öncesi son kat için","Torba: 20 kg"],"images/urunler/saten.jpeg"],
+["Yapı Malzemeleri","Alçıpan CD Profil 3 m",["Tavan taşıyıcı profil","Galvaniz kaplı çelik","Boy: 3 metre"],"images/urunler/alcipancd3.webp"],
+["Yapı Malzemeleri","Alçıpan UD Profil 3 m",["Tavan çevre kenar profili","Galvaniz kaplı çelik","Boy: 3 metre"],"images/urunler/alcipanud3.webp"],
+["Yapı Malzemeleri","Alçıpan C Profil 3 m",["Duvar dikme profili","Galvaniz kaplı çelik","Boy: 3 metre"],"images/urunler/alcipanc3.webp"],
+["Yapı Malzemeleri","Alçıpan U Profil 3 m",["Duvar zemin ve tavan profili","Galvaniz kaplı çelik","Boy: 3 metre"],"images/urunler/alcipanu3.webp"],
+["Yapı Malzemeleri","Kalekim Poliüretan Köpük 750 ml",["Boşluk doldurma ve montaj","Isı ve ses yalıtımına yardımcı","Kutu: 750 ml"],"images/urunler/kopuk.webp"],
+["Yapı Malzemeleri","EPS Köpük Levha 5 cm",["Isı yalıtımı","Hafif, kolay kesilir","Kalınlık: 5 cm"],"images/urunler/kouk5.webp"],
+["Yapı Malzemeleri","EPS Köpük Levha 10 cm",["Isı yalıtımı","Hafif, kolay kesilir","Kalınlık: 10 cm"],"images/urunler/kopuk10.webp"],
+["Yapı Malzemeleri","Taş Yünü Levha",["Isı, ses ve yangın yalıtımı","Yanmaz yapıda","Farklı kalınlık seçenekleri"],"images/urunler/tas-yünü.jpeg"],
+["Yapı Malzemeleri","XPS Köpük Levha",["Suyu emmez, basınca dayanıklı","Temel, zemin ve cephe yalıtımı","Farklı kalınlık seçenekleri"],"images/urunler/xps.webp"],
+["Yapı Malzemeleri","Bitümlü Membran 10 m²",["4 mm kalınlık","Çatı ve temel yalıtımı","Rulo: 10 m²"],"images/urunler/bitumlu-membran.jpg"],
+["Hırdavat","Bağ Teli 1 kg",["Tavlı tel","Demir bağlama","Rulo: 1 kg"],"images/urunler/bag-teli.jpg"],
+["Hırdavat","Nötr Silikon 280 ml",["Şeffaf","Cam ve banyo derzi","Kartuş: 280 ml"],"images/urunler/notr-silikon.jpg"],
+["Hırdavat","Çivi/Çekiç ",["Çeşitli boylar mevcut","Ahşap ve genel kullanım","Paket: 1 kg"],"images/urunler/cekic.jpg"],
+["Hırdavat","Kartonpiyer",["Tavan ve duvar süslemesi","Hafif, kolay uygulanır","Boy: 2 metre"],"images/urunler/kartonpiyer.jpeg"],
+["Hırdavat","Vida ve Dübel Seti",["Duvar montajı için","Farklı ebatlar","Set içeriği: 100 parça"],"images/urunler/vida.jpeg"],
+["Hırdavat","Asma Kilit 40 mm",["Çelik gövde","Çift anahtarlı","Genişlik: 40 mm"],"images/urunler/kilit.jpeg"],
+["Hırdavat","Menteşe 3 inç",["Kapı ve dolap için","Paslanmaz kaplama","Boy: 3 inç"],"images/urunler/mentese.webp"],
+["Hırdavat","İş Eldiveni",["Kaymaz kaplama","Esnek ve rahat","Beden: standart"],"images/urunler/eldiven.webp"],
+["Boya ve Badana","Filli Boya İç Cephe Boyası 15 L",["Mat, yıkanabilir yüzey","İç mekân duvar ve tavanları","Kapasite seçenekleri mevcut"],"images/urunler/filli-boya-ic-cephe.jpeg","Filli Boya"],
+["Boya ve Badana","Filli Boya Dış Cephe Boyası 15 L",["UV ve yağmur dayanımı","Su bazlı, dış cephe için","Kapasite seçenekleri mevcut"],"images/urunler/filli-boya-dis-cephe.jpeg","Filli Boya"],
+["Boya ve Badana","Filli Boya Tavan Boyası",["Beton ve zemin yüzeyler","Aşınmaya dayanıklı","Kapasite seçenekleri mevcut"],"images/urunler/Filli-boya-duvar.avif","Filli Boya"],
+["Boya ve Badana","Filli Boya Yağlı Boya",["Parlak ve yüksek örtücülük","Ahşap ve metal yüzeyler için","Kapasite seçenekleri mevcut"],"images/urunler/filli-yagli.webp","Filli Boya"],
+["Boya ve Badana","Favori Boya İç Cephe Boyası 15 L",["Mat, yıkanabilir yüzey","İç mekân duvar ve tavanları","Kapasite seçenekleri mevcut"],"images/urunler/Favori-Boya-İc-Cephe.jpeg","Favori Boya"],
+["Boya ve Badana","Favori Boya Dış Cephe Boyası 15 L",["UV ve yağmur dayanımı","Su bazlı, dış cephe için","Kapasite seçenekleri mevcut"],"images/urunler/favori-dis-cephe.jpeg","Favori Boya"],
+["Boya ve Badana","Favori Boya Tavan Boyası",["Beton ve zemin yüzeyler","Aşınmaya dayanıklı","Kapasite seçenekleri mevcut"],"images/urunler/favori-zemin.jpeg","Favori Boya"],
+["Boya ve Badana","Favori Boya Yağlı Boya",["Parlak ve yüksek örtücülük","Ahşap ve metal yüzeyler için","Kapasite seçenekleri mevcut"],"images/urunler/favori-yagli.jpeg","Favori Boya"],
+["Boya ve Badana","Hobi Boyası Seti",["Ahşap, cam, seramik için","Su bazlı, çok renkli","Set içeriği: 12 renk"],"images/urunler/hobi-boya.jpeg","Hobi ve Sprey Boya"],
+["Boya ve Badana","Sprey Boya 400 ml",["Metal, ahşap, plastik","Hızlı kuruyan","Kutu: 400 ml"],"images/urunler/sprey.jpg","Hobi ve Sprey Boya"],
+["Boya ve Badana","Boya Rulosu ve Fırça ",["Rulo ","İç mekân boyası için"],"images/urunler/boya-rulosu.jpg","Boya Malzemeleri"],
+["Boya ve Badana","Tiner",["Homojen incelme ve kolay uygulama","Boya inceltme ve fırça temizliği", "Kapasite seçenekleri mevcut"],"images/urunler/tiner.webp","Boya Malzemeleri"],
+["Boya ve Badana","Panel Kapı Boyası",["Sararmaya ve darbeye dayanıklı","Amerikan ve ahşap kapılar için","Kapasite seçenekleri mevcut"],"images/urunler/kapi.webp","Hobi ve Sprey Boya"],
+["Tesisat","PPRC Boru Ø20 (4 m)",["PN20 sıcak-soğuk su","Kalın cidar","Boy: 4 metre"],"images/urunler/pprc-boru.jpg"],
+["Tesisat","Pirinç Küresel Vana ½”",["Pirinç gövde","Kelebek kollu","Dişli bağlantı"],"images/urunler/kuresel-vana.jpg"],
+["Banyo ve Musluk","Lavabo Bataryası",["Krom kaplama","Seramik kartuş","Tek kollu"],"images/urunler/lavabo.webp"],
+["Banyo ve Musluk","Mutfak Bataryası",["Uzun, eğimli çıkış","Krom kaplama","Tek kollu"],"images/urunler/mutfak.webp"],
+["Banyo ve Musluk","Banyo (Duş) Bataryası",["Duş çıkışlı","Krom kaplama","Seramik kartuş"],"images/urunler/banyo.webp"],
+["Banyo ve Musluk","Sürgülü Duş Seti",["Ayarlanabilir sürgü çubuğu","Çok fonksiyonlu el duşu","Set: el duşu, hortum, çubuk"],"images/urunler/surgulu.webp"],
+["Banyo ve Musluk","El Duşu ve Hortum Seti",["Krom el duşu","Esnek hortum","Hortum boyu: 150 cm"],"images/urunler/dus.webp"],
+["Banyo ve Musluk","Çamaşır Makinesi Musluğu",["Pirinç gövde","Çift çıkışlı","Bağlantı: ½ inç"],"images/urunler/camasir-makinesi.webp"],
+["Banyo ve Musluk","Bahçe Musluğu",["Pirinç gövde","Hortum bağlantılı","Bağlantı: ¾ inç"],"images/urunler/bahce-musluğu.webp"],
+["Banyo ve Musluk","Klozet Takımı (Alafranga)",["Seramik gövde","Kapak ve rezervuar ile","Takım: klozet + rezervuar"],"images/urunler/klozet.webp"],
+["Banyo ve Musluk","Alaturka Tuvalet (Hela Taşı)",["Seramik, kolay temizlenir","Standart ölçü","Bağlantı malzemesi ayrıca"],"images/urunler/alaturka.webp"],
+["Banyo ve Musluk","Banyo Dolabı",["Neme dayanıklı malzeme","Lavabo ve ayna seçenekleri","Çekmeceli ve kapaklı modeller"],"images/urunler/dolap.webp"],
+["Elektrikli Aletler","Şarjlı Matkap 18 V",["Lityum-iyon akü","Hızlı şarj cihazı","Voltaj: 18 V"],"images/urunler/sarjlı.webp"],
+["Elektrikli Aletler","Elektrikli Matkap 650 W",["Devir ayarlı","Ahşap, metal ve duvar","Güç: 650 W"],"images/urunler/elektrikli.webp"],
+["Elektrikli Aletler","Kırıcı Delici Matkap",["Beton ve duvar delme","Darbeli çalışma","SDS Plus uç girişi"],"images/urunler/kirici.webp"],
+["Elektrikli Aletler","Matkap Ucu Seti",["Beton, metal, ahşap uçları","Dayanıklı çelik","Set içeriği: 19 parça"],"images/urunler/matkap-ucu.webp"],
+["Elektrikli Aletler","Spiral Kesici",["Çok amaçlı kesme ve oyma","Alçıpan, ahşap, plastik","Aksesuar seti ile"],"images/urunler/spiral.webp"],
+["Elektrikli Aletler","Avuç Taşlama 115 mm",["Kesme ve taşlama","Çok amaçlı","Disk: 115 mm"],"images/urunler/avuc.webp"],
+["El Aletleri","Profesyonel Mala Seti",["Paslanmaz çelik","Sıva ve fayans için","Set içeriği: 3 parça"],"images/urunler/mala-seti.jpg"],
+["El Aletleri","Keser",["Çelik başlık","Ahşap sap","Odun kesme ve yarma"],"images/urunler/keser.jpeg"],
+["El Aletleri","Şerit Metre (Rulet) 5 m",["Çelik şerit","Kilitli mekanizma","Boy: 5 metre"],"images/urunler/metre.webp"],
+["El Aletleri","Maskeleme Bandı 48 mm",["Boya ve koruma işleri","İz bırakmadan çıkar","Genişlik: 48 mm"],"images/urunler/bant.webp"],
+["El Aletleri","Maket Bıçağı",["Geniş bıçaklı","Yedek uçlu","Kesme ve açma"],"images/urunler/maket-bıcaği.webp"],
+["El Aletleri","Su Terazisi 60 cm",["Alüminyum gövde","Üç gözlü","Boy: 60 cm"],"images/urunler/su-terazisi.webp"],
+["El Aletleri","Pense",["Kombine pense","Yalıtımlı sap","Boy: 200 mm"],"images/urunler/pense.webp"],
+["El Aletleri","Tornavida Seti",["Yıldız ve düz uçlu","Manyetik uçlar","Set içeriği: 6 parça"],"images/urunler/tornavida.webp"],
+["El Aletleri","Kombine Anahtar Takımı",["Krom vanadyum çelik","Ağız ve bilezik","Set içeriği: 12 parça"],"images/urunler/kombine-anahtar.webp"],
+["El Aletleri","El Testeresi",["Sertleştirilmiş diş","Ergonomik sap","Ahşap kesimi"],"images/urunler/testere.webp"],
+];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function src(p){return (window.IMGS&&window.IMGS[p])||p}
+var sub="Tümü",lastSel="Tümü",sel="Tümü",V=["ana-sayfa","urunler","hakkimizda","iletisim"];
+function kat(n){for(var i=0;i<KATS.length;i++)if(KATS[i][0]===n)return KATS[i]}
+function draw(){
+var F=document.getElementById("filters");F.innerHTML="";
+["Tümü"].concat(KATS.map(function(k){return k[0]})).forEach(function(c){var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c===sel);b.onclick=function(){sel=c;draw()};F.appendChild(b)});
+if(sel!==lastSel){sub="Tümü";lastSel=sel}
+var G=[];U.forEach(function(u){if(u[0]===sel&&u[4]&&G.indexOf(u[4])<0)G.push(u[4])});
+var SF=document.getElementById("subfilters");SF.innerHTML="";
+if(G.length)["Tümü"].concat(G).forEach(function(c){var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c===sub);b.onclick=function(){sub=c;draw()};SF.appendChild(b)});
+document.getElementById("grid").innerHTML=U.filter(function(u){return (sel==="Tümü"||u[0]===sel)&&(sub==="Tümü"||u[4]===sub)}).map(function(u){var k=kat(u[0]);
+return '<article class="card"><div class="thumb'+(u[3]?' has':'')+'" style="background:'+k[2]+'">'+(u[3]?'<img loading="lazy" src="'+esc(src(u[3]))+'" alt="'+esc(u[1])+'">':'<span aria-hidden="true">'+k[1]+'</span>')+'</div><div class="body"><div class="tag">'+esc(u[0])+'</div><h3>'+esc(u[1])+'</h3><ul>'+u[2].map(function(i){return"<li>"+esc(i)+"</li>"}).join("")+'</ul></div></article>'}).join("")}
+document.getElementById("cats").innerHTML = KATS.map(function(k) {
+  return '<button class="cat" data-cat="' + esc(k[0]) + '">' +
+    '<div class="ph" style="background:' + k[2] + ';overflow:hidden" aria-hidden="true">' +
+      (k[3] ? '<img src="' + src(k[3]) + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block">' : k[1]) +
+    '</div>' +
+    '<span>' + esc(k[0]) + '</span>' +
+  '</button>';
+}).join("");
+
+document.querySelectorAll(".cat").forEach(function(b){b.onclick=function(){sel=b.getAttribute("data-cat");draw();location.hash="urunler"}});
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){location.hash=b.getAttribute("data-go")}});
+function show(){var h=location.hash.slice(1);if(V.indexOf(h)<0)h=V[0];
+document.querySelectorAll("[data-view]").forEach(function(s){s.hidden=s.getAttribute("data-view")!==h});
+document.querySelectorAll("#nav button").forEach(function(b){if(b.getAttribute("data-go")===h)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+window.scrollTo(0,0)}
+window.addEventListener("hashchange",show);
+var yol="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(BILGI.adres),wa="https://wa.me/"+BILGI.wa,tel="tel:"+BILGI.tel.replace(/[^+\d]/g,"");
+["b-yol","b-yol2"].forEach(function(i){document.getElementById(i).href=yol});
+document.getElementById("v-adres").textContent=BILGI.adres;
+document.getElementById("c-adres").textContent=BILGI.adres;
+document.getElementById("c-tel").innerHTML='<a href="'+tel+'">'+esc(BILGI.tel)+'</a>';
+document.getElementById("c-mail").innerHTML='<a href="mailto:'+esc(BILGI.mail)+'">'+esc(BILGI.mail)+'</a>';
+document.getElementById("c-saat").textContent=BILGI.saat;
+if(HERO_FOTO)document.getElementById("hero").innerHTML='<img src="'+src(HERO_FOTO)+'" alt="Mağaza"><span class="badge">Alıcı Yapı Market</span>';
+// Markalar: ["Filli Boya","filli.png"]. Logo yoksa "" bırakın, marka adı yazı olarak görünür. Logoları images/markalar/ klasörüne atın.
+var BRANDS=[["Filli Boya","images/markalar/filli.png"],["Favori Boya","images/markalar/favori.png"],["Akçansa","images/markalar/akçansa.png"],["Weber","images/markalar/weber.png"],["Dekofix","images/markalar/decofix.png"],["Dekor","images/markalar/dekor.jpeg"],["Fırat Boru","images/markalar/fırat boru.png"],["BMT","images/markalar/bmt.png"],["Kale KLpro","images/markalar/Kale KLpro.jpeg"]];
+document.getElementById("brands").innerHTML=BRANDS.map(function(b){return '<div class="brand-i"><div class="brand-c">'+(b[1]?'<img src="'+esc(src(b[1]))+'" alt="'+esc(b[0])+'">':esc(b[0]))+'</div><span>'+esc(b[0])+'</span></div>'}).join("");
+draw();show();
+</script>
+</body>
+</html>
