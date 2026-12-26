@@ -157,7 +157,7 @@ nav button[aria-current="page"]{background:none;color:#d9b25c;border-bottom-colo
 <div class="pt"><h2>İletişim</h2></div>
 <div class="contact">
 <div class="ci"><h3>Adres</h3><p id="c-adres"></p></div><div class="ci"><h3>Telefon</h3><p id="c-tel"></p></div>
-<div class="ci"><h3>Maıl Adresi</h3><p id="c-mail"></p></div><div class="ci"><h3>Çalışma saatleri</h3><p id="c-saat"></p></div></div>
+<div class="ci"><h3>Mail Adresi</h3><p id="c-mail"></p></div><div class="ci"><h3>Çalışma saatleri</h3><p id="c-saat"></p></div></div>
 <div class="acts"><a class="btn" id="b-yol2" href="#" target="_blank" rel="noopener">Yol Tarifi Al</a></div>
 </section>
 </main>
@@ -166,7 +166,7 @@ nav button[aria-current="page"]{background:none;color:#d9b25c;border-bottom-colo
 <script>
 // ===== BURAYI DÜZENLEYİN: adres, telefon, WhatsApp, e-posta, saat =====
 // (WhatsApp numarası: ülke kodu ile, boşluksuz)
-var BILGI={adres:" Yıldırım Beyazıt Mahallesi Mehmetçik Caddesi No:45 Tokat/Erbaa",tel:"0 (532) 244 91 16 / 0 (536) 232 61 92",mail:"@akifalici@hotmail.com",saat:"Haftanın Her Günü: 07:00 – 19:00"};
+var BILGI={adres:" Yıldırım Beyazıt Mahallesi Mehmetçik Caddesi No:45 Tokat/Erbaa",tel:"0 (532) 244 91 16 / 0 (536) 232 61 92",mail:"akifalici@hotmail.com",saat:"Haftanın Her Günü: 07:00 – 19:00"};
 var HERO_FOTO="images/giris.jpeg"; // Mağaza fotoğrafı yolu (boşsa çizim görünür)
 // Kategori sonundaki yol, kutudaki fotoğraftır. Boş ("") bırakırsanız simge görünür.
 var KATS = [
@@ -276,11 +276,11 @@ document.querySelectorAll("[data-view]").forEach(function(s){s.hidden=s.getAttri
 document.querySelectorAll("#nav button").forEach(function(b){if(b.getAttribute("data-go")===h)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
 window.scrollTo(0,0)}
 window.addEventListener("hashchange",show);
-var yol="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(BILGI.adres),wa="https://wa.me/"+BILGI.wa,tel="tel:"+BILGI.tel.replace(/[^+\d]/g,"");
+var yol="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(BILGI.adres);
 ["b-yol","b-yol2"].forEach(function(i){document.getElementById(i).href=yol});
 document.getElementById("v-adres").textContent=BILGI.adres;
 document.getElementById("c-adres").textContent=BILGI.adres;
-document.getElementById("c-tel").innerHTML='<a href="'+tel+'">'+esc(BILGI.tel)+'</a>';
+document.getElementById("c-tel").innerHTML=BILGI.tel.split("/").map(function(n){n=n.trim();return '<a href="tel:'+n.replace(/[^+\d]/g,"")+'">'+esc(n)+'</a>'}).join("<br>");
 document.getElementById("c-mail").innerHTML='<a href="mailto:'+esc(BILGI.mail)+'">'+esc(BILGI.mail)+'</a>';
 document.getElementById("c-saat").textContent=BILGI.saat;
 if(HERO_FOTO)document.getElementById("hero").innerHTML='<img src="'+src(HERO_FOTO)+'" alt="Mağaza"><span class="badge">Alıcı Yapı Market</span>';
